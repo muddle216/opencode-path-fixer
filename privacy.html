@@ -20,19 +20,19 @@
 <body>
   <h1>Privacy Policy</h1>
   <p><strong>OpenCode Path Fixer</strong></p>
-  <p>Last updated: 2026-05-11</p>
+  <p>Last updated: 2026-12-16</p>
 
   <h2>Data Collection</h2>
   <p>This extension does not collect, transmit, or store any personal information. All processing is performed locally within your browser.</p>
 
   <h2>localStorage Usage</h2>
-  <p>This extension reads and modifies path data in your browser's localStorage to fix Windows path separator issues. This data remains entirely on your device and is never sent to any external server.</p>
+  <p>To support OpenCode web UIs hosted on arbitrary origins (localhost, LAN, remote servers), the extension injects a content script on web pages you visit. On each page it only scans localStorage keys whose name starts with <code>opencode.global.</code>; it does not read or modify other keys. If such a key contains a Windows path needing normalization, it shows a confirmation panel and only writes the updated value back to that same key after you click Apply. This data remains entirely on your device and is never sent to any external server.</p>
 
   <h2>External Communications</h2>
   <p>This extension makes no network requests. It operates entirely offline on locally stored data.</p>
 
   <h2>Permissions</h2>
-  <p>This extension requests minimal permissions required only to function on web pages you visit. It does not access unrelated data.</p>
+  <p>The extension declares no Chrome permissions and no host permissions. Its content script runs on pages you visit (matching all URLs) solely to check the <code>opencode.global.*</code> localStorage keys described above. It does not access unrelated data or modify pages other than showing the confirmation panel / success badge.</p>
 
   <h2>Changes to This Policy</h2>
   <p>If this privacy policy changes, the updated version will be posted at this URL.</p>

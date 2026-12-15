@@ -18,7 +18,7 @@ function shouldSkip(content) {
 }
 
 // 盘符统一为大写：Windows 认为盘符大小写等价，但 opencode 前端匹配路径是大小写敏感的，
-// 小写盘符（d:\proj\sg）匹配不到服务端返回的大写盘符目录（D:\proj\sg），会导致 session 不显示。
+// 小写盘符（d:\Projects\MyApp）匹配不到服务端返回的大写盘符目录（D:\Projects\MyApp），会导致 session 不显示。
 // 只改盘符，不影响盘符之后的目录大小写。
 function normalizeDriveLetter(path) {
   if (!path || typeof path !== 'string') return path;

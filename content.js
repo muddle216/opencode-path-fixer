@@ -52,12 +52,28 @@
     fixes.slice(0, 5).forEach(fix => {
       const div = document.createElement('div');
       div.style.cssText = 'margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px solid #f0f0f0';
-      div.innerHTML = `
-        <div style="color:#888;font-size:10px">${fix.key}</div>
-        <div style="color:#dc2626;word-break:break-all;font-family:monospace">${fix.original.substring(0, 50)}...</div>
-        <div style="color:#16a34a">→</div>
-        <div style="color:#16a34a;word-break:break-all;font-family:monospace">${fix.fixed.substring(0, 50)}...</div>
-      `;
+
+      // 安全渲染：localStorage 内容一律用 textContent 写入，防止 HTML/脚本注入
+      const keyEl = document.createElement('div');
+      keyEl.style.cssText = 'color:#888;font-size:10px';
+      keyEl.textContent = String(fix.key ?? '');
+
+      const origEl = document.createElement('div');
+      origEl.style.cssText = 'color:#dc2626;word-break:break-all;font-family:monospace';
+      origEl.textContent = String(fix.original ?? '').substring(0, 50) + '...';
+
+      const arrowEl = document.createElement('div');
+      arrowEl.style.cssText = 'color:#16a34a';
+      arrowEl.textContent = '→';
+
+      const fixedEl = document.createElement('div');
+      fixedEl.style.cssText = 'color:#16a34a;word-break:break-all;font-family:monospace';
+      fixedEl.textContent = String(fix.fixed ?? '').substring(0, 50) + '...';
+
+      div.appendChild(keyEl);
+      div.appendChild(origEl);
+      div.appendChild(arrowEl);
+      div.appendChild(fixedEl);
       content.appendChild(div);
     });
 
